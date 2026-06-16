@@ -1,0 +1,111 @@
+<html lang="es">
+<head>
+    <title>Responde esto</title>
+    <style>
+        body {
+            color: white;
+            background: linear-gradient(to bottom, #291118, #721515);
+            text-align: center;
+        }
+
+        .degradado {
+            background-color: #e0003e;
+            text-align: center;
+            border-radius: 50px;
+            border: solid white;
+            padding: 10px;
+        }
+
+        .degradado2 {
+            background: linear-gradient(to bottom, #ff1414, #951939);
+            padding: 10px;
+            color: #ffffff;
+            text-align: center;
+            border-radius: 25px;
+            border: solid;
+            position: relative;
+            height: 262px;
+        }
+
+        .boton, .boton2 {
+            cursor: pointer;
+            background-color: #ff6a6a;
+            border-radius: 4px;
+            padding: 8px 20px;
+            font-size: 16px;
+            border-bottom: 4px solid #ff0000;
+            font-weight: 700;
+            color: white;
+        }
+
+        #noBtn {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body>
+    <h1 class="degradado">Me Gustas</h1>
+    <hr><br>
+
+    <p>
+        no se como explicar lo q siento porque soy pesimo en eso<br>
+        asi que fui directo al grano
+    </p>
+
+    <div class="degradado2">
+        <h1>¿Quieres salir conmigo?</h1>
+        <p><i>otro día que no sea sábado</i></p>
+
+        <br>
+
+        <button class="boton" id="btnSi">SI</button>
+
+        <br><br>
+
+        <button class="boton2" id="noBtn">No</button>
+    </div>
+
+    <br>
+
+    <p>
+        mira te dedico esta canción<br>
+        <b>por favor no me dejes de hablar después de esto :C</b></p>
+
+    <button class="boton" onclick="ir()">Click aca</button>
+
+    <script>
+        const noBtn = document.getElementById("noBtn");
+        const contenedor = document.querySelector(".degradado2");
+        const btnSi = document.getElementById("btnSi");
+
+        noBtn.addEventListener("mouseover", () => {
+            const maxX = contenedor.clientWidth - noBtn.offsetWidth;
+            const maxY = contenedor.clientHeight - noBtn.offsetHeight;
+
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        });
+
+        btnSi.addEventListener("click", () => {
+            alert("Sabía que dirías que sí");
+
+            document.body.innerHTML = `
+                <h1 style="color:white; text-align:center; margin-top:100px;">
+                    Sabía que dirías que sí B)<br><br>
+                    Ahora oficialmente tenemos una cita <3
+                </h1>
+            `;
+        });
+
+        function ir() {
+            window.location.href = "https://youtu.be/jMNRg3nHwU0?si=SUH8LVvXNGRyty7z";
+        }
+    </script>
+</body>
+</html>
